@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update User</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy-deepest: #050d1a;
+            --navy-dark: #0a1628;
+            --navy-mid: #0f2044;
+            --navy-base: #1a3360;
+            --navy-light: #254a8a;
+            --accent: #4d9fff;
+            --accent-glow: rgba(77, 159, 255, 0.15);
+            --success: #3dba7f;
+            --text-primary: #e8eef8;
+            --text-secondary: #8fa5c9;
+            --border: rgba(77, 159, 255, 0.18);
+            --border-subtle: rgba(77, 159, 255, 0.08);
+            --surface: rgba(15, 32, 68, 0.7);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: var(--navy-deepest);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background-image:
+                radial-gradient(ellipse 80% 60% at 50% -10%, rgba(26, 51, 96, 0.6) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 30% at 90% 90%, rgba(77, 159, 255, 0.06) 0%, transparent 60%);
+        }
+
+        .form-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2.2rem;
+            width: 100%;
+            max-width: 460px;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-header {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1.25rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .form-icon {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, var(--navy-light), var(--accent));
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        h2 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        h2 span {
+            color: var(--accent);
+        }
+
+        .field {
+            margin-bottom: 1.1rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+            color: var(--text-secondary);
+            margin-bottom: 0.45rem;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            background: rgba(10, 22, 40, 0.8);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.65rem 0.9rem;
+            color: var(--text-primary);
+            font-family: 'DM Mono', monospace;
+            font-size: 0.82rem;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="password"]:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+
+        /* Checkbox row */
+        .checkbox-field {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            padding: 0.75rem 0.9rem;
+            background: rgba(10, 22, 40, 0.5);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            margin-bottom: 1.5rem;
+            transition: background 0.18s;
+        }
+
+        .checkbox-field:hover {
+            background: rgba(77, 159, 255, 0.06);
+        }
+
+        .checkbox-field input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--accent);
+            cursor: pointer;
+        }
+
+        .checkbox-field .check-label {
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            text-transform: none;
+            letter-spacing: 0;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .checkbox-field .check-hint {
+            font-size: 0.72rem;
+            color: var(--text-secondary);
+            margin-left: auto;
+        }
+
+        /* Submit button */
+        .btn-submit {
+            width: 100%;
+            padding: 0.75rem;
+            background: linear-gradient(135deg, var(--navy-light), var(--accent));
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 2px 16px rgba(77, 159, 255, 0.3);
+            transition: all 0.18s ease;
+            letter-spacing: 0.02em;
+        }
+
+        .btn-submit:hover {
+            box-shadow: 0 4px 24px rgba(77, 159, 255, 0.45);
+            transform: translateY(-1px);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 1.2rem;
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.18s;
+        }
+
+        .back-link:hover {
+            color: var(--accent);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="form-card">
+        <div class="form-header">
+            <div class="form-icon">✏️</div>
+            <div>
+                <h2>Update <span>User</span></h2>
+            </div>
+        </div>
+
+        <form action="updateInfo" method="post">
+            {% csrf_token %}
+            <input type="hidden" name="id" value="{{ users.id }}">
+
+            <div class="field">
+                <label>Username</label>
+                <input type="text" name="newUsername" value="{{ users.username }}" placeholder="Enter username">
+            </div>
+
+            <div class="field">
+                <label>Email</label>
+                <input type="email" name="newEmail" value="{{ users.email }}" placeholder="Enter email">
+            </div>
+
+            <div class="field">
+                <label>Password</label>
+                <input type="password" name="newPassword" value="{{ users.password }}" placeholder="Enter password">
+            </div>
+
+            <label class="checkbox-field">
+                <input type="checkbox" name="newStatus" {% if user.is_active %}checked{% endif %}>
+                <span class="check-label">Active Account</span>
+                <span class="check-hint">Toggle status</span>
+            </label>
+
+            <button type="submit" class="btn-submit">Save Changes</button>
+        </form>
+
+        <a href="/" class="back-link">← Back to users list</a>
+    </div>
+</body>
+
+</html>
